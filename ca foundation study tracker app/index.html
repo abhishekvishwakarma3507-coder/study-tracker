@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CA Tracker — Spaced Repetition Revision Tracker & Scheduler</title>
+  <meta name="description" content="Master your exams with spaced repetition revisions, study logs, mock tests, gamified XP achievements, and automated error tracking.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0a0b16">
+</head>
+<body>
+
+  <!-- ================= APP WRAPPER ================= -->
+  <div class="app-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div>
+        <div class="brand">
+          <div class="brand-logo">★</div>
+          <span class="brand-name">Study Tracker</span>
+        </div>
+        
+        <nav>
+          <ul class="nav-links">
+            <li class="nav-item active" data-view="dashboard">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2H6a2 2 0 01-2-2v-4zM14 16a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 01-2-2v-4z" />
+              </svg>
+              <span>Dashboard</span>
+            </li>
+            <li class="nav-item" data-view="tracker">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+              </svg>
+              <span>Syllabus Tracker</span>
+            </li>
+            <li class="nav-item" data-view="revisions">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span>Revisions</span>
+            </li>
+            <li class="nav-item" data-view="backlog">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+              </svg>
+              <span>Backlog Tracker</span>
+            </li>
+            <li class="nav-item" data-view="mistakes">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span>Mistake Log</span>
+            </li>
+            <li class="nav-item" data-view="flashcards">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+              </svg>
+              <span>Quiz & Flashcards</span>
+            </li>
+            <li class="nav-item" data-view="focus">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span>Focus Mode</span>
+            </li>
+            <li class="nav-item" data-view="mocktests">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5" />
+              </svg>
+              <span>Mock Tests</span>
+            </li>
+            <li class="nav-item" data-view="analytics">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 002 2h2a2 2 0 002-2z" />
+              </svg>
+              <span>Analytics</span>
+            </li>
+            <li class="nav-item" data-view="notes">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+              </svg>
+              <span>Notes</span>
+            </li>
+            <li class="nav-item" data-view="settings">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              <span>Settings</span>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <!-- Sidebar Countdown widget -->
+      <div class="sidebar-countdown">
+        <div class="sidebar-countdown-title">Exam Countdown</div>
+        <div class="sidebar-countdown-value" id="global-exam-countdown">-- Days</div>
+      </div>
+    </aside>
+
+    <!-- Floating Bottom Navigation for Mobile -->
+    <div class="mobile-nav">
+      <div class="mobile-nav-item active" data-view="dashboard">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2H6a2 2 0 01-2-2V6z" />
+        </svg>
+        <span>Dashboard</span>
+      </div>
+      <div class="mobile-nav-item" data-view="tracker">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7" />
+        </svg>
+        <span>Tracker</span>
+      </div>
+      <div class="mobile-nav-item" data-view="revisions">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <span>Revisions</span>
+      </div>
+      <div class="mobile-nav-item" data-view="backlog">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M3 19h18" />
+        </svg>
+        <span>Backlog</span>
+      </div>
+      <div class="mobile-nav-item" data-view="mistakes">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01" />
+        </svg>
+        <span>Mistakes</span>
+      </div>
+    </div>
+
+    <!-- Main Workspace Content -->
+    <main class="main-content">
+      
+      <!-- ================= DASHBOARD VIEW ================= -->
+      <section id="view-dashboard" class="view-section active">
+        <div class="page-header">
+          <div class="page-title-group">
+            <h1 id="dashboard-welcome">Welcome Back, Student</h1>
+            <p>Your goal is to clear your exams on the first attempt. Keep pushing!</p>
+          </div>
+          <div style="display:flex; gap:10px;">
+            <button class="btn btn-secondary" id="btn-generate-study-plan">
+              📝 Study Plan (AI)
+            </button>
+            <button class="btn btn-primary" id="btn-quick-study-log">
+              Log Study Time
+            </button>
+          </div>
+        </div>
+
+        <!-- Gamification XP Header -->
+        <div class="glass-card col-12" style="margin-bottom: 24px; padding: 20px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+            <div style="display:flex; align-items:center; gap:12px;">
+              <div style="font-size:2rem;">🏆</div>
+              <div>
+                <h3 style="font-size:1.2rem; font-weight:700;" id="dashboard-level-title">Level 1: Beginner</h3>
+                <span style="font-size:0.8rem; color:var(--text-muted);" id="dashboard-xp-counter">0 / 100 XP</span>
+              </div>
+            </div>
+            <!-- Streak counter -->
+            <div style="text-align:right;">
+              <span style="font-size:0.8rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.5px;">Current Streak</span>
+              <h3 style="color:var(--status-yellow); font-size:1.5rem; font-weight:800;" id="dashboard-streak-counter">🔥 0 Days</h3>
+            </div>
+          </div>
+          <div class="level-xp-container">
+            <div class="level-xp-bar-bg">
+              <div class="level-xp-bar-fill" id="dashboard-xp-fill"></div>
+            </div>
+          </div>
+          <!-- Badges display -->
+          <div style="margin-top: 14px; display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <span style="font-size:0.8rem; color:var(--text-muted); font-weight:600;">Earned Badges:</span>
+            <div id="dashboard-badges-list" style="display:flex; gap:6px; flex-wrap:wrap;">
+              <!-- Badge pills injected -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Stat Row -->
+        <div class="stat-card-row">
+          <div class="stat-card">
+            <div class="stat-card-icon stat-primary">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+              </svg>
+            </div>
+            <div class="stat-card-info">
+              <span class="stat-card-label">Syllabus Mastered</span>
+              <span class="stat-card-value" id="stat-syllabus-pct">0%</span>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-card-icon stat-success">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <div class="stat-card-info">
+              <span class="stat-card-label">Exam Readiness</span>
+              <span class="stat-card-value" id="stat-readiness-score">0%</span>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-card-icon stat-warning">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <div class="stat-card-info">
+              <span class="stat-card-label">Revisions Due</span>
+              <span class="stat-card-value" id="stat-revisions-due">0</span>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-card-icon stat-secondary">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <div class="stat-card-info">
+              <span class="stat-card-label">Active Backlog</span>
+              <span class="stat-card-value" id="stat-backlog-count">0</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <!-- 21-Day Alerts widget -->
+          <div class="glass-card col-12" id="alerts-21day-panel" style="display:none;">
+            <div class="glass-card-header">
+              <h2 class="glass-card-title" style="color:var(--status-red);">⚠️ 21-Day Revision Alerts</h2>
+            </div>
+            <div id="alerts-21day-list" style="display:flex; flex-direction:column; gap:8px;">
+              <!-- 21 day items list -->
+            </div>
+          </div>
+
+          <!-- Weak Topic Recommender & Study Plan -->
+          <div class="glass-card col-6">
+            <div class="glass-card-header">
+              <h2 class="glass-card-title">💡 Smart Study Recommendations</h2>
+            </div>
+            <div id="weak-topic-suggestions" style="display:flex; flex-direction:column; gap:12px;">
+              <!-- Suggestions injected -->
+            </div>
+          </div>
+
+          <!-- Exam Countdown Circular widget -->
+          <div class="glass-card col-6" style="display:flex; align-items:center; gap:24px; justify-content:center;">
+            <div class="progress-ring-container">
+              <svg class="progress-ring-svg" width="120" height="120">
+                <circle class="progress-ring-circle" stroke="rgba(255,255,255,0.05)" stroke-width="8" fill="transparent" r="50" cx="60" cy="60"/>
+                <circle class="progress-ring-circle" id="countdown-ring" stroke="var(--status-red)" stroke-width="8" fill="transparent" r="50" cx="60" cy="60" stroke-dasharray="314.16" stroke-dashoffset="314.16"/>
+              </svg>
+              <div class="progress-ring-text" id="countdown-ring-text">--d</div>
+            </div>
+            <div>
+              <h3 style="font-family:var(--font-heading); font-weight:700;">Exam Countdown</h3>
+              <p style="color:var(--text-muted); font-size:0.85rem; margin-top:4px;" id="countdown-date-desc">Target Date: --</p>
+            </div>
+          </div>
+
+          <!-- Syllabus Mastery Map -->
+          <div class="glass-card col-12">
+            <div class="glass-card-header">
+              <h2 class="glass-card-title">Syllabus Mastery Map</h2>
+            </div>
+            <div class="syllabus-grid-map" id="dashboard-syllabus-map">
+              <!-- Syllabus map cells injected -->
+            </div>
+            <div class="heatmap-legend" style="margin-top: 15px; justify-content: flex-start; gap: 15px;">
+              <span style="font-size:0.8rem; color:var(--text-muted);">Legend:</span>
+              <div style="display:flex; align-items:center; gap:6px; font-size:0.8rem; color:var(--text-main);">
+                <div class="map-cell red" style="width:12px; height:12px; cursor:default; border-radius:3px; flex-shrink:0;"></div> Not Started
+              </div>
+              <div style="display:flex; align-items:center; gap:6px; font-size:0.8rem; color:var(--text-main);">
+                <div class="map-cell yellow" style="width:12px; height:12px; cursor:default; border-radius:3px; flex-shrink:0;"></div> In Progress
+              </div>
+              <div style="display:flex; align-items:center; gap:6px; font-size:0.8rem; color:var(--text-main);">
+                <div class="map-cell green" style="width:12px; height:12px; cursor:default; border-radius:3px; flex-shrink:0;"></div> Mastered
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Logs -->
+          <div class="glass-card col-12">
+            <div class="glass-card-header">
+              <h2 class="glass-card-title">Recent Study Activity</h2>
+            </div>
+            <div style="overflow-x:auto;">
+              <table class="logs-table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Subject & Topic</th>
+                    <th>Duration</th>
+                    <th>Type / Notes</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="dashboard-recent-logs">
+                  <!-- Recent logs injected -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SYLLABUS TRACKER VIEW ================= -->
+      <section id="view-tracker" class="view-section">
+        <div class="page-header">
+          <div class="page-title-group">
+            <h1>Syllabus Tracker</h1>
+            <p>Track your level of understanding and confidence. Keep upgrading them to Green & 5 Stars!</p>
+          </div>
+          <div style="display:flex; gap:10px;" id="custom-track-syllabus-actions">
+            <!-- Buttons dynamically shown for custom track: Add Subject -->
+          </div>
+        </div>
+
+        <div class="paper-tab-bar" id="tracker-paper-tabs">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="paper-stats-container">
+          <div class="glass-card" style="padding:16px 24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; margin-bottom: 20px;">
+            <div>
+              <span style="font-size:0.8rem; color:var(--text-muted); text-transform:uppercase;">Subject Title</span>
+              <h2 style="font-size:1.6rem; font-weight:700; display:flex; align-items:center; gap:12px;" id="tab-subject-title">Subject</h2>
+            </div>
+            
+            <div style="text-align:right;">
+              <h3 style="font-size:1.8rem; font-weight:800; color:var(--primary);" id="tab-subject-progress-pct">0%</h3>
+              <span style="font-size:0.75rem; color:var(--text-muted);">Subject Completion Score</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="tracker-chapter-accordions">
+          <!-- Accordions injected by JS -->
+        </div>
+      </section>
+
+      <!-- ================= TODAY'S REVISIONS VIEW ================= -->
+      <section id="view-revisions" class="view-section">
+        <div class="page-header">
+          <div class="page-title-group">
+            <h1>Today's Revisions</h1>
+            <p>Keep your revisions on schedule. Completed items advance in spaced repetition cycles.</p>
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <div class="glass-card-header">
+            <h2 class="glass-card-title">Revisions Due Today / Overdue</h2>
+          </div>
+          <div id="revisions-list">
+            <!-- Full revision list -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= BACKLOG TRACKER VIEW ================= -->
+      <section id="view-backlog" class="view-section">
+        <div class="page-header">
+          <div class="page-title-group">
+            <h1>Backlog Tracker</h1>
+            <p>List of never-studied topics (Red) or overdue spaced revisions. Clear them to raise your readiness score!</p>
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <div class="glass-card-header">
+            <h2 class="glass-card-title">Urgent Backlog Items</h2>
+          </div>
+          <div id="backlog-items-list" style="display:flex; flex-direction:column; gap:12px;">
+            <!-- Backlog items injected here -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= MISTAKE / ERROR LOG VIEW ================= -->
+      <section id="view-mistakes" class="view-section">
+        <div class="page-header">
+          <div class="page-title-group">
+            <h1>Mistake & Error Log</h1>
+            <p>Log incorrect questions from mock exams and practice. Monitor your recurring error patterns.</p>
+          </div>
+          <div>
+            <button class="btn btn-primary" id="btn-add-mistake-log">+ Log A Mistake</button>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <!-- Error pattern stats card -->
+          <div class="glass-card col-4">
+            <div class="glass-card-header">
+              <h2 class="glass-card-title">Failure Reason Breakdown</h2>
+            </div>
+            <div id="mistake-reasons-summary" style="display:flex; flex-direction:column; gap:12px; justify-content:center; height:100%;">
+              <!-- Injected bars showing % of mistake reasons -->
+            </div>
+          </div>
+
+          <!-- Mistakes listing -->
+          <div class="glass-card col-8">
+            <div class="glass-card-header">
+              <h2 class="glass-card-title">Mistakes Records</h2>
+            </div>
+            <div style="overflow-x:auto;">
+              <table class="logs-table">
+                <thead>
+                  <tr>
+                    <th>Status</th>
+                    <th>Topic</th>
+                    <th>Details</th>
+                    <th>Reason Tag</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="mistakes-log-tbody">
+                  <!-- Mistake rows injected -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= QUIZ & FLASHCARDS VIEW ================= -->
+      <section id="view-flashcards" class="view-section">
+        <div class="page-header">
+          <div class="page-title-group">
+            <h1>Quiz & Flashcards</h1>
+            <p>Revise with custom flashcards, or enter Tinder-style Quiz Mode to swipe and rate your knowledge.</p>
+          </div>
+          <div>
+            <button class="btn btn-primary" id="btn-start-quiz-mode">🔥 Start Quiz Mode</button>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <!-- Tinder quiz deck overlay -->
+          <div class="glass-card col-12" id="quiz-swiper-overlay" style="display:none; text-align:center;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+              <h3 style="font-family:var(--font-heading); font-weight:600;">Quiz Mode Active</h3>
+              <button class="btn btn-secondary btn-sm" id="btn-exit-quiz">Exit Quiz</button>
+            </div>
+            <div class="quiz-deck-container">
+              <div class="quiz-card" id="active-quiz-card">
+                <div class="quiz-card-face quiz-card-front" id="quiz-card-front-side">
+                  <div>
+                    <span style="font-size:0.75rem; color:var(--text-muted); text-transform:uppercase;" id="quiz-card-topic-title">Topic Name</span>
+                    <h2 style="font-size:1.5rem; font-weight:700; margin-top:14px;" id="quiz-card-question">Flashcard Question?</h2>
+                    <p style="font-size:0.8rem; color:var(--text-muted); margin-top:20px;">Click to reveal answer</p>
+                  </div>
+                </div>
+                <div class="quiz-card-face quiz-card-back" id="quiz-card-back-side">
+                  <div>
+                    <h3 style="font-size:1.3rem; font-weight:700; margin-bottom:14px;">Answer:</h3>
+                    <p style="font-size:1rem; line-height:1.4; color:#fff;" id="quiz-card-answer">This is the answer.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="quiz-swipe-actions">
+              <button class="btn btn-danger" id="btn-quiz-swipe-left">❌ Revise Again (Swipe Left)</button>
+              <button class="btn btn-primary" id="btn-quiz-swipe-right">✅ Knew It! (Swipe Right)</button>
+            </div>
+          </div>
+
+          <!-- Flashcard Manager Grid -->
+          <div class="glass-card col-12">
+            <div class="glass-card-header">
+              <h2 class="glass-card-title">Your Flashcard Deck</h2>
+              <button class="btn btn-secondary btn-sm" id="btn-add-flashcard">+ Add Flashcard</button>
+            </div>
+            <div id="flashcards-deck-grid" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap:16px;">
+              <!-- Flashcard items loaded -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= FOCUS MODE VIEW ================= -->
+      <section id="view-focus" class="view-section">
+        <div class="page-header">
+          <div class="page-title-group">
+            <h1>Focus Study Mode</h1>
+            <p>Distraction-free focus timer to study a selected topic. Auto-logs logs and gains XP on complete.</p>
+          </div>
+        </div>
+
+        <div class="glass-card focus-mode-view">
+          <div class="form-group" style="width:100%;">
+            <label for="focus-topic-select">Select Topic to Study</label>
+            <select id="focus-topic-select" class="form-control">
+              <!-- Injected topic selections -->
+            </select>
+          </div>
+          
+          <div class="focus-timer-display" id="focus-timer-clock">25:00</div>
+          
+          <div style="display:flex; gap:12px;">
+            <button class="btn btn-primary" id="btn-focus-start">Start session</button>
+            <button class="btn btn-secondary" id="btn-focus-reset">Reset</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= MOCK TESTS VIEW ================= -->
+      <section id="view-mocktests" class="view-section">
+        <div class="page-header">
+          <div class="page-title-group">
+            <h1>Mock Test Simulator</h1>
+            <p>Attempt timed mock tests with negative marking. Review your scorecard history.</p>
+          </div>
+          <div style="display:flex; gap:10px;">
+            <button class="btn btn-secondary" id="btn-start-simulator">⏱ Start Timed Exam Simulator</button>
+            <button class="btn btn-primary" id="btn-add-mock-test">Log Score Manually</button>
+          </div>
+        </div>
+
+        <!-- Timed Simulator Overlay -->
+        <div class="glass-card col-12" id="mock-simulator-panel" style="display:none; text-align:center; margin-bottom: 24px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 16px;">
+            <h3 id="simulator-paper-title">Active Test Simulation</h3>
+            <span style="color:var(--status-red); font-size:1.2rem; font-weight:700;" id="simulator-timer">60:00</span>
+          </div>
+          <div style="padding:30px 0;">
+            <p style="font-size:1.1rem; margin-bottom:12px;">Solve questions on your desk sheet. The timer is running.</p>
+            <span style="color:var(--text-muted); font-size:0.9rem;" id="simulator-question-count">Question count: 50 | Negative Mark per error: 0.25</span>
+          </div>
+          <div>
+            <button class="btn btn-danger" id="btn-end-simulator-cancel">Cancel Test</button>
+            <button class="btn btn-primary" id="btn-end-simulator-submit">Submit Answers</button>
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <div class="glass-card-header">
+            <h2 class="glass-card-title">Logged Mock Test Scorecard History</h2>
+          </div>
+          <div id="mock-tests-list">
+            <!-- Full mock test scorecard list -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= PERFORMANCE & ANALYTICS VIEW ================= -->
+      <section id="view-analytics" class="view-section">
+        <div class="page-header">
+          <div class="page-title-group">
+            <h1>Performance & Analytics</h1>
+            <p>Analyze your study patterns, consistency, neglected subjects, and trends.</p>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <!-- Consistency Heatmap -->
+          <div class="glass-card col-12">
+            <div class="glass-card-header">
+              <h2 class="glass-card-title">Study Consistency Heatmap</h2>
+              <span id="heatmap-total-days" style="font-size:0.8rem; color:var(--text-muted);">Activity logs</span>
+            </div>
+            <div class="heatmap-container">
+              <div class="heatmap-grid" id="heatmap-grid-element">
+                <!-- Heatmap cells -->
+              </div>
+            </div>
+            <div class="heatmap-legend">
+              <span>Less</span>
+              <div class="heatmap-cell level-0"></div>
+              <div class="heatmap-cell level-1"></div>
+              <div class="heatmap-cell level-2"></div>
+              <div class="heatmap-cell level-3"></div>
+              <div class="heatmap-cell level-4"></div>
+              <span>More</span>
+            </div>
+          </div>
+
+          <!-- Mastery distribution chart -->
+          <div class="glass-card col-6">
+            <div class="glass-card-header">
+              <h2 class="glass-card-title">Mastery Level Distribution</h2>
+            </div>
+            <div style="height:220px; display:flex; align-items:flex-end; justify-content:space-around; padding-bottom:10px;" id="analytics-mastery-chart">
+              <!-- Bars injected -->
+            </div>
+          </div>
+
+          <!-- Subject wise hours chart -->
+          <div class="glass-card col-6">
+            <div class="glass-card-header">
+              <h2 class="glass-card-title">Study Hours by Subject</h2>
+            </div>
+            <div style="height:220px;" id="analytics-hours-chart">
+              <!-- Injected SVG bar charts -->
+            </div>
+          </div>
+
+          <!-- Neglected & Time of day analysis cards -->
+          <div class="glass-card col-6">
+            <div class="glass-card-header">
+              <h2 class="glass-card-title">📈 Best Study Time</h2>
+            </div>
+            <div id="analytics-best-study-time" style="padding:10px 0; font-size:1.1rem; line-height:1.6;">
+              <!-- Time analysis details -->
+            </div>
+          </div>
+
+          <div class="glass-card col-6">
+            <div class="glass-card-header">
+              <h2 class="glass-card-title">⚠️ Most Neglected Subject</h2>
+            </div>
+            <div id="analytics-neglected-subject" style="padding:10px 0; font-size:1.1rem; line-height:1.6;">
+              <!-- Neglected subject warning -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= NOTES VIEW ================= -->
+      <section id="view-notes" class="view-section">
+        <div class="page-header">
+          <div class="page-title-group">
+            <h1>Notes & Cheat Sheet</h1>
+            <p>View all topics' study notes or review your Compiled Formula Cheat Sheet for the exam.</p>
+          </div>
+          <div>
+            <button class="btn btn-primary" id="btn-export-cheat-sheet">📄 Download Cheat Sheet (Text)</button>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <!-- Compiled Cheat Sheet Card -->
+          <div class="glass-card col-12">
+            <div class="glass-card-header">
+              <h2 class="glass-card-title">📌 Auto-Compiled Formula & Concept Cheat Sheet</h2>
+            </div>
+            <div id="cheat-sheet-list" style="display:flex; flex-direction:column; gap:16px;">
+              <!-- Pinned notes grouped by subject -->
+            </div>
+          </div>
+
+          <!-- General Topic Notes grid -->
+          <div class="glass-card col-12">
+            <div class="glass-card-header">
+              <h2 class="glass-card-title">All Topic Notes</h2>
+            </div>
+            <div class="notes-grid" id="notes-grid-elements" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap:20px;">
+              <!-- Cards dynamically injected -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SETTINGS VIEW ================= -->
+      <section id="view-settings" class="view-section">
+        <div class="page-header">
+          <div class="page-title-group">
+            <h1>Settings & Preferences</h1>
+            <p>Adjust your study tracks, goal configuration, API keys, and accountability buddy.</p>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <!-- Tracks and goals card -->
+          <div class="glass-card col-6">
+            <div class="glass-card-header">
+              <h2 class="glass-card-title">Course & Track Configuration</h2>
+            </div>
+            
+            <div class="form-group">
+              <label for="settings-track-select">Current Study Course Track</label>
+              <select id="settings-track-select" class="form-control">
+                <option value="ca_foundation">CA Foundation Preset</option>
+                <option value="computer_science">Computer Science Preset</option>
+                <option value="custom">Custom Exam Syllabus</option>
+              </select>
+              <p style="font-size:0.75rem; color:var(--text-muted); margin-top:8px;">Warning: Changing tracks resets current progress data.</p>
+            </div>
+
+            <div class="form-group">
+              <label for="settings-exam-date">Target Exam Date</label>
+              <input type="date" id="settings-exam-date" class="form-control">
+            </div>
+
+            <div class="form-group">
+              <label for="settings-daily-target">Daily Study Target (Minutes)</label>
+              <input type="number" id="settings-daily-target" class="form-control" min="15" max="960" value="120">
+            </div>
+
+            <button class="btn btn-primary" id="btn-save-settings">Save Configurations</button>
+          </div>
+
+          <!-- Accountability Buddy & AI credentials -->
+          <div class="glass-card col-6">
+            <div class="glass-card-header">
+              <h2 class="glass-card-title">AI & Accountability Setup</h2>
+            </div>
+
+            <div class="form-group">
+              <label for="settings-gemini-key">Gemini API Key</label>
+              <input type="password" id="settings-gemini-key" class="form-control" placeholder="AI Doubt Solver, Study plan and Quiz generator">
+              <p style="font-size:0.75rem; color:var(--text-muted); margin-top:8px;">Leave blank for local mock responses.</p>
+            </div>
+
+            <div class="form-group">
+              <label for="settings-buddy-name">Study Buddy Name</label>
+              <input type="text" id="settings-buddy-name" class="form-control" placeholder="e.g. Rahul, John (Local Buddy)">
+            </div>
+
+            <div class="form-group">
+              <label for="settings-buddy-progress">Buddy Syllabus Completed (%)</label>
+              <input type="number" id="settings-buddy-progress" class="form-control" min="0" max="100" placeholder="e.g. 45">
+            </div>
+
+            <div class="form-group" style="margin-top: 15px; border-top: 1px solid rgba(255,255,255,0.03); padding-top: 15px;">
+              <label style="display:flex; align-items:center; gap:10px; cursor:pointer;">
+                <input type="checkbox" id="settings-notifications-toggle" style="width:18px; height:18px; cursor:pointer; margin:0;">
+                <span style="font-size:0.95rem; color:var(--text-main); font-weight:600;">Enable Desktop study reminders</span>
+              </label>
+              <p style="font-size:0.75rem; color:var(--text-muted); margin-top:6px;">Receive desktop notifications for overdue revisions and when your Focus/Pomodoro sessions finish.</p>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:20px; flex-wrap:wrap; gap:12px;">
+              <button class="btn btn-secondary" id="btn-export-backup">Backup Database</button>
+              <div style="display:inline-block; position:relative;">
+                <button class="btn btn-secondary" onclick="document.getElementById('import-backup-file').click()">Restore Backup</button>
+                <input type="file" id="import-backup-file" style="display:none;" accept=".json">
+              </div>
+              <button class="btn btn-danger" id="btn-reset-db">Reset App Data</button>
+            </div>
+          </div>
+          
+          <!-- About / Credits Card -->
+          <div class="glass-card col-12" style="margin-top: 20px; text-align: center; padding: 20px; display: flex; justify-content: center; align-items: center; gap: 8px;">
+            <span style="font-size: 0.85rem; color: var(--text-muted);">Developed by</span>
+            <span style="font-size: 0.85rem; font-weight: 600; color: #fff; text-shadow: 0 0 10px rgba(0, 240, 255, 0.45); letter-spacing: 0.5px;">Abhishek Vishwakarma</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Unobtrusive Developer Footer -->
+      <footer style="margin-top: 40px; padding: 20px 0; text-align: center; border-top: 1px solid rgba(255,255,255,0.02); font-size: 0.8rem; color: var(--text-muted); pointer-events: none;">
+        Built by Abhishek Vishwakarma
+      </footer>
+    </main>
+  </div>
+
+  <!-- ================= FIRST RUN / CHOOSE TRACK MODAL ================= -->
+  <div class="modal-overlay" id="modal-track-selection">
+    <div class="modal-card" style="max-width:420px; text-align:center;">
+      <div class="modal-body" style="padding:32px 24px;">
+        <h2 style="font-family:var(--font-heading); font-weight:700; margin-bottom:12px;">Select Your Study Track</h2>
+        <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:24px;">Select a syllabus track to initialize your planner calendar.</p>
+        
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <button class="btn btn-secondary" onclick="ui.selectFirstTrack('ca_foundation')" style="justify-content:center; padding:16px;">📚 CA Foundation Preset</button>
+          <button class="btn btn-secondary" onclick="ui.selectFirstTrack('computer_science')" style="justify-content:center; padding:16px;">💻 Computer Science Preset</button>
+          <button class="btn btn-secondary" onclick="ui.selectFirstTrack('custom')" style="justify-content:center; padding:16px;">✏️ Create Custom Exam Track</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= TOPIC DETAILS MODAL ================= -->
+  <div class="modal-overlay" id="modal-topic-details">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-topic-title">Topic Title</h3>
+        <button class="modal-close-btn" onclick="ui.closeModal('modal-topic-details')">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width:20px; height:20px;">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="modal-topic-id">
+
+        <div style="display:flex; justify-content:space-between; margin-bottom: 20px; border-bottom: 1px solid var(--border-color); padding-bottom: 16px;">
+          <div>
+            <label style="display:block; font-size:0.75rem; color:var(--text-muted); text-transform:uppercase;">Topic Confidence</label>
+            <div class="stars-selector" id="modal-topic-stars">
+              <!-- Filled by JS -->
+            </div>
+          </div>
+          <div>
+            <label style="display:block; font-size:0.75rem; color:var(--text-muted); text-transform:uppercase;">Exam Priority tag</label>
+            <div style="display:flex; gap:6px; margin-top:4px;">
+              <button class="btn btn-secondary btn-sm" id="btn-tag-past-paper" onclick="ui.toggleExamTag('past_paper')">Past Paper</button>
+              <button class="btn btn-secondary btn-sm" id="btn-tag-rtp-mtp" onclick="ui.toggleExamTag('rtp_mtp')">RTP/MTP</button>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+          <div class="form-group">
+            <label for="modal-topic-last-studied">Last Studied</label>
+            <input type="date" id="modal-topic-last-studied" class="form-control">
+          </div>
+          <div class="form-group">
+            <label for="modal-topic-last-revised">Last Revised</label>
+            <input type="date" id="modal-topic-last-revised" class="form-control">
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+          <div class="form-group">
+            <label for="modal-topic-next-due">Next Revision Due</label>
+            <input type="date" id="modal-topic-next-due" class="form-control">
+          </div>
+          <div class="form-group">
+            <label for="modal-topic-level">Revision Level</label>
+            <input type="number" id="modal-topic-level" class="form-control" min="0">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label style="display:flex; justify-content:space-between; align-items:center;">
+            <span>Voice notes reference</span>
+            <div id="voice-recorder-controls" style="display:flex; gap:6px; align-items:center;">
+              <button class="voice-record-btn" id="btn-record-voice" title="Record Voice Notes">🎤</button>
+              <span id="voice-recorder-timer" style="font-size:0.75rem; color:var(--status-red); display:none;">00:00</span>
+            </div>
+          </label>
+          <div id="modal-voice-notes-list" style="margin-top:10px; display:flex; flex-direction:column; gap:8px;">
+            <!-- Voice notes player list -->
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <label for="modal-topic-notes" style="margin-bottom:0;">Study Notes / Formulas / Doubts</label>
+            <button class="btn btn-secondary btn-sm" id="btn-pin-note-cheat">📌 Pin to Cheat Sheet</button>
+          </div>
+          <textarea id="modal-topic-notes" class="form-control" placeholder="Enter notes or formulas..."></textarea>
+        </div>
+
+        <!-- Doubt Solver chat attached to topic -->
+        <div class="form-group">
+          <label>Topic Doubt AI Solver</label>
+          <div class="doubt-solver-container">
+            <div class="doubt-chat-history" id="modal-chat-history">
+              <div class="chat-bubble ai">Hi! Ask me any doubt about this topic and we can save it as a study note.</div>
+            </div>
+            <div class="doubt-chat-input-row">
+              <input type="text" id="modal-chat-input" class="form-control" style="padding:8px 12px; border-radius:6px;" placeholder="Ask AI doubt...">
+              <button class="btn btn-primary btn-sm" id="btn-send-doubt">Ask</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="ui.closeModal('modal-topic-details')">Close</button>
+        <button class="btn btn-primary" id="btn-save-topic-details">Save Topic</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= LOG STUDY TIME MODAL ================= -->
+  <div class="modal-overlay" id="modal-study-log">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Log Study Session</h3>
+        <button class="modal-close-btn" onclick="ui.closeModal('modal-study-log')">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width:20px; height:20px;">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        
+        <div class="form-group">
+          <label for="log-paper-select">Select Subject</label>
+          <select id="log-paper-select" class="form-control">
+            <!-- JS populated -->
+          </select>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+          <div class="form-group">
+            <label for="log-chapter-select">Chapter</label>
+            <select id="log-chapter-select" class="form-control">
+              <!-- JS populated -->
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="log-topic-select">Topic / Concept</label>
+            <select id="log-topic-select" class="form-control">
+              <!-- JS populated -->
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="log-duration">Duration Studied (Minutes)</label>
+          <input type="number" id="log-duration" class="form-control" value="45" min="5" max="300">
+        </div>
+
+        <div class="form-group">
+          <label for="log-notes">What did you study / focus on?</label>
+          <textarea id="log-notes" class="form-control" placeholder="Summarize key concepts covered..."></textarea>
+        </div>
+
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="ui.closeModal('modal-study-log')">Cancel</button>
+        <button class="btn btn-primary" id="btn-save-study-log">Save Log</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= REVISION COMPLETE MODAL (STAR CONFIDENCE PROMPT) ================= -->
+  <div class="modal-overlay" id="modal-revision-complete">
+    <div class="modal-card" style="max-width:400px;">
+      <div class="modal-header">
+        <h3>Revision Completed!</h3>
+      </div>
+      <div class="modal-body" style="text-align:center;">
+        <input type="hidden" id="rev-completed-topic-id">
+        <p style="margin-bottom:16px;">Give yourself a confidence rating (1-5) for this topic now:</p>
+        
+        <div class="stars-selector" id="rev-completed-stars" style="font-size:2rem; margin-bottom:24px;">
+          <span class="star-btn" data-value="1" onclick="ui.setRevConfidence(1)">★</span>
+          <span class="star-btn" data-value="2" onclick="ui.setRevConfidence(2)">★</span>
+          <span class="star-btn" data-value="3" onclick="ui.setRevConfidence(3)">★</span>
+          <span class="star-btn" data-value="4" onclick="ui.setRevConfidence(4)">★</span>
+          <span class="star-btn" data-value="5" onclick="ui.setRevConfidence(5)">★</span>
+        </div>
+
+        <p style="margin-bottom:12px; font-size:0.9rem;">Upgrade this topic's mastery status?</p>
+        <div class="form-group">
+          <select id="rev-completed-status" class="form-control">
+            <option value="red">Keep Red (Never studied)</option>
+            <option value="yellow">Yellow (Concept understood)</option>
+            <option value="green" selected>Green (Concept mastered)</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary" id="btn-submit-revision-stars">Complete Revision</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MISTAKE FORM MODAL ================= -->
+  <div class="modal-overlay" id="modal-mistake-edit">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Log Practice Mistake</h3>
+        <button class="modal-close-btn" onclick="ui.closeModal('modal-mistake-edit')">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width:20px; height:20px;">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        
+        <div class="form-group">
+          <label for="mistake-paper-select">Select Subject</label>
+          <select id="mistake-paper-select" class="form-control">
+            <!-- Populated -->
+          </select>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+          <div class="form-group">
+            <label for="mistake-chapter-select">Chapter</label>
+            <select id="mistake-chapter-select" class="form-control">
+              <!-- Populated -->
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="mistake-topic-select">Topic</label>
+            <select id="mistake-topic-select" class="form-control">
+              <!-- Populated -->
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="mistake-question">Question Details / Numbers</label>
+          <input type="text" id="mistake-question" class="form-control" placeholder="e.g. Q4 Page 129, or Depreciation calculation step">
+        </div>
+
+        <div class="form-group">
+          <label for="mistake-reason-tag">Primary Reason of Failure</label>
+          <select id="mistake-reason-tag" class="form-control">
+            <option value="silly">Silly mistake (Calculation / Casing error)</option>
+            <option value="concept_gap">Concept gap (Did not understand theory)</option>
+            <option value="time_out">Ran out of time (Too slow)</option>
+            <option value="misread">Misread question (Hurried reading)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="mistake-notes">Notes to avoid in future</label>
+          <textarea id="mistake-notes" class="form-control" placeholder="Explain how you will solve this next time..."></textarea>
+        </div>
+
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="ui.closeModal('modal-mistake-edit')">Cancel</button>
+        <button class="btn btn-primary" id="btn-save-mistake">Log Mistake</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= FLASHCARD FORM MODAL ================= -->
+  <div class="modal-overlay" id="modal-flashcard-edit">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Create Flashcard</h3>
+        <button class="modal-close-btn" onclick="ui.closeModal('modal-flashcard-edit')">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width:20px; height:20px;">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        
+        <div class="form-group">
+          <label for="fc-topic-select">Syllabus Topic</label>
+          <select id="fc-topic-select" class="form-control">
+            <!-- populated -->
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="fc-question">Flashcard Question (Front)</label>
+          <input type="text" id="fc-question" class="form-control" placeholder="What is the concept rule?">
+        </div>
+
+        <div class="form-group">
+          <label for="fc-answer">Flashcard Answer (Back)</label>
+          <textarea id="fc-answer" class="form-control" placeholder="Explain the key details or formula..."></textarea>
+        </div>
+
+        <div style="text-align:right;">
+          <button class="btn btn-secondary btn-sm" id="btn-ai-generate-card">🤖 Auto-generate with AI</button>
+        </div>
+
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="ui.closeModal('modal-flashcard-edit')">Cancel</button>
+        <button class="btn btn-primary" id="btn-save-flashcard">Save Flashcard</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= LOG MOCK TEST MODAL ================= -->
+  <div class="modal-overlay" id="modal-mock-test">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Log Mock Test Score</h3>
+        <button class="modal-close-btn" onclick="ui.closeModal('modal-mock-test')">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width:20px; height:20px;">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        
+        <div class="form-group">
+          <label for="mock-title">Test Name / Code</label>
+          <input type="text" id="mock-title" class="form-control" placeholder="e.g. ICAI Mock Series 1, Unit Test 2">
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+          <div class="form-group">
+            <label for="mock-date">Test Date</label>
+            <input type="date" id="mock-date" class="form-control">
+          </div>
+          <div class="form-group">
+            <label for="mock-paper-select">Subject / Paper</label>
+            <select id="mock-paper-select" class="form-control">
+              <!-- JS populated -->
+            </select>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+          <div class="form-group">
+            <label for="mock-obtained">Marks Obtained</label>
+            <input type="number" id="mock-obtained" class="form-control" placeholder="e.g. 72">
+          </div>
+          <div class="form-group">
+            <label for="mock-total">Total Marks</label>
+            <input type="number" id="mock-total" class="form-control" value="100">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Topic Performance Breakdown</label>
+          <span style="font-size:0.75rem; color:var(--text-muted); margin-bottom:8px; display:block;">Indicate how you performed in specific topics in this test (Weak ones will be added to backlog and error log):</span>
+          <div id="mock-topics-performance-list" style="max-height:180px; overflow-y:auto; display:flex; flex-direction:column; gap:8px;">
+            <!-- JS populated topic list with Red/Yellow/Green performance indicators -->
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="mock-notes">Observations / Mistakes to avoid</label>
+          <textarea id="mock-notes" class="form-control" placeholder="e.g. Made calculation errors in Depreciation WDV..."></textarea>
+        </div>
+
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="ui.closeModal('modal-mock-test')">Cancel</button>
+        <button class="btn btn-primary" id="btn-save-mock-test">Log Score</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="syllabus.js"></script>
+  <script src="db.js"></script>
+  <script src="app.js"></script>
+  <script>
+    // Register Service Worker for PWA Support
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js')
+          .then(reg => console.log('Service Worker registered successfully:', reg.scope))
+          .catch(err => console.log('Service Worker registration failed:', err));
+      });
+    }
+  </script>
+</body>
+</html>
